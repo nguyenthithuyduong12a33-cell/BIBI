@@ -1,0 +1,21 @@
+-- Run this whole file in Supabase Dashboard > SQL Editor.
+create extension if not exists pgcrypto;
+create table if not exists public.notes (id uuid primary key default gen_random_uuid(), user_id uuid not null references auth.users(id) on delete cascade, title text not null, subject text not null default 'Chưa phân loại', content text not null default '', updated_at timestamptz not null default now(), created_at timestamptz not null default now());
+create table if not exists public.tasks (id uuid primary key default gen_random_uuid(), user_id uuid not null references auth.users(id) on delete cascade, title text not null, subject text not null default 'Cá nhân', completed boolean not null default false, due_date date, created_at timestamptz not null default now());
+create table if not exists public.study_files (id uuid primary key default gen_random_uuid(), user_id uuid not null references auth.users(id) on delete cascade, name text not null, path text not null, created_at timestamptz not null default now());
+alter table public.notes enable row level security;
+alter table public.tasks enable row level security;
+alter table public.study_files enable row level security;
+drop policy if exists "Users manage own notes" on public.notes;
+create policy "Users manage own notes" on public.notes for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+drop policy if exists "Users manage own tasks" on public.tasks;
+create policy "Users manage own tasks" on public.tasks for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+drop policy if exists "Users manage own study files" on public.study_files;
+create policy "Users manage own study files" on public.study_files for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types) values ('study-files','study-files',false,20971520,array['application/pdf','image/png','image/jpeg','application/vnd.ms-powerpoint','application/vnd.openxmlformats-officedocument.presentationml.presentation','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document']) on conflict (id) do nothing;
+drop policy if exists "Users upload own study files" on storage.objects;
+create policy "Users upload own study files" on storage.objects for insert to authenticated with check (bucket_id='study-files' and (storage.foldername(name))[1]=auth.uid()::text);
+drop policy if exists "Users read own study files" on storage.objects;
+create policy "Users read own study files" on storage.objects for select to authenticated using (bucket_id='study-files' and (storage.foldername(name))[1]=auth.uid()::text);
+drop policy if exists "Users delete own study files" on storage.objects;
+create policy "Users delete own study files" on storage.objects for delete to authenticated using (bucket_id='study-files' and (storage.foldername(name))[1]=auth.uid()::text);
