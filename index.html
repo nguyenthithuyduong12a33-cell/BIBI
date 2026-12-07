@@ -1,99 +1,49 @@
-<script>
-
-function openTool(type){
-
 const title=document.getElementById('toolTitle');
-
 const desc=document.getElementById('toolDesc');
-
 const area=document.getElementById('toolArea');
-
 document.getElementById('result').textContent='';
-
 if(type==='ai'){
-
 title.textContent='🤖 Trợ lý học tập';
-
 desc.textContent='Đây là bản giao diện thử nghiệm, chưa kết nối AI thật.';
-
 area.innerHTML='<textarea id="question" placeholder="Nhập câu hỏi của bạn..."></textarea><button onclick="ask()">Gửi câu hỏi</button>';
-
 }
-
 if(type==='notes'){
-
 title.textContent='📝 Ghi chú';
-
 desc.textContent='Ghi chú được lưu trên trình duyệt hiện tại.';
-
 area.innerHTML='<textarea id="note" placeholder="Viết ghi chú..."></textarea><button onclick="saveNote()">Lưu ghi chú</button><button onclick="readNote()">Xem ghi chú</button>';
-
 }
-
 if(type==='cards'){
-
 title.textContent='🧠 Flashcard';
-
 desc.textContent='Tạo thẻ để tự ôn tập.';
-
 area.innerHTML='<input id="front" placeholder="Câu hỏi"><input id="back" placeholder="Đáp án"><button onclick="makeCard()">Tạo thẻ</button>';
-
 }
-
 if(type==='plan'){
-
 title.textContent='📅 Kế hoạch học tập';
-
 desc.textContent='Thêm việc bạn muốn hoàn thành.';
-
 area.innerHTML='<input id="task" placeholder="Ví dụ: Ôn tập HTML"><button onclick="addTask()">Thêm công việc</button>';
-
 }
-
 }
-
 function ask(){
-
 let q=document.getElementById('question').value;
-
 document.getElementById('result').textContent=q?'BIBI đã nhận câu hỏi! Đây là bản thử nghiệm, chưa kết nối AI để trả lời tự động.':'Bạn hãy nhập câu hỏi nhé!';
-
 }
-
 function saveNote(){
-
 localStorage.setItem('bibiNote',document.getElementById('note').value);
-
 document.getElementById('result').textContent='Đã lưu ghi chú!';
-
 }
-
 function readNote(){
-
 document.getElementById('result').textContent=localStorage.getItem('bibiNote')||'Chưa có ghi chú.';
-
 }
-
 function makeCard(){
-
 let q=document.getElementById('front').value;
-
 let a=document.getElementById('back').value;
-
 document.getElementById('result').textContent=q&&a?'CÂU HỎI: '+q+'\nĐÁP ÁN: '+a:'Hãy nhập đủ câu hỏi và đáp án.';
-
 }
-
 function addTask(){
-
 let t=document.getElementById('task').value;
-
 document.getElementById('result').textContent=t?'☐ '+t:'Hãy nhập công việc.';
-
 }
-
 </script>
-
 </body>
-
 </html>
+o
